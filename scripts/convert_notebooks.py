@@ -5,13 +5,20 @@ import os
 import nbformat
 import yaml
 import sys
+
+# When multiprocessing uses a fork server, worker imports can lose the
+# repository root from sys.path. Add it explicitly before importing project modules.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import subprocess
 from hashlib import sha256
 import concurrent.futures, traceback, re
 from dataclasses import dataclass, asdict
 from typing import Any, Optional
 
-if __name__ == "__main__":
+if __name__ in ("__main__", "__mp_main__"):
     from progress_bar import ProgressBar
 else:
     from scripts.progress_bar import ProgressBar
